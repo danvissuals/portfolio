@@ -46,9 +46,12 @@ nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 @media (max-width:760px){.links a:not(.cta){display:none}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 56px}
-.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(169,195,216,.16),transparent 65%);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero{position:relative;overflow:hidden;padding:96px 0 80px;min-height:min(820px,100svh);display:flex;align-items:center}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:.9}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(6,7,8,0) 0%,rgba(6,7,8,.25) 34%,rgba(6,7,8,.88) 76%),linear-gradient(180deg,rgba(6,7,8,.55) 0%,rgba(6,7,8,0) 30%,rgba(6,7,8,1) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.panel{padding:36px 40px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+@media (max-width:600px){.panel{padding:24px 20px}}
 .hero h1{font-size:clamp(40px,5.6vw,72px);margin:18px 0 20px}
 .hero h1 em{font-style:normal;color:var(--acc)}
 .hero p{color:#C9CED2;font-size:18px;max-width:520px;margin:0 0 30px}
@@ -135,7 +138,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 #dv-frame.vertical{width:auto;height:min(88vh,920px);aspect-ratio:9/16;max-width:100%}
 #dv-frame iframe,#dv-frame video{width:100%;height:100%;border:0;display:block;background:#000}
 #dv-close{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--ink);font-size:22px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.strip video{display:none}.card,.card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.strip video,.hero .bg{display:none}.card,.card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -157,8 +160,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 
 <!-- HERO: el trabajo se ve desde el primer segundo -->
 <section class="hero" aria-label="Presentación">
+  <video class="bg" autoplay muted loop playsinline preload="auto" poster="img/eye.jpg" aria-hidden="true"><source src="hero-bg.mp4" type="video/mp4"></video>
+  <div class="shade" aria-hidden="true"></div>
   <div class="wrap">
-    <div>
+    <div class="panel">
       <span class="mono">Editor de video · Anuncios · Reels · Documental</span>
       <h1>Videos que la gente <em>no deja de ver.</em></h1>
       <p>Edito anuncios, reels y documentales para marcas y creadores en Latinoamérica y EE.&nbsp;UU. Historia, ritmo, sonido y color pensados para que se queden hasta el final y actúen.</p>
